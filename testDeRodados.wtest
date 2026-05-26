@@ -1,0 +1,39 @@
+import rodados.*
+
+describe "test de rodados" {
+  const deportes = new Dependencia(empleados=45)
+  const cultura = new Dependencia(empleados=31)
+  const cachito= new Corsita(color="rojo")
+
+  method initialize(){
+
+    deportes.agregarAFlota(cachito)
+    deportes.agregarAFlota(new Corsita(color="azul"))
+    deportes.agregarAFlota(new Corsita(color="verde"))
+    deportes.agregarAFlota(new Kwid(tieneTanqueAdicional=true))
+    deportes.agregarAFlota(new AutoEspecial(capacidad =5,velocidad=160,peso=1200,color="beige"))
+
+
+    cultura.agregarAFlota(cachito)
+    cultura.agregarAFlota(new Kwid(tieneTanqueAdicional=true))
+    cultura.agregarAFlota(new Kwid(tieneTanqueAdicional=true))
+    cultura.agregarAFlota(new Kwid(tieneTanqueAdicional=false))
+    traffic.cambiarInterior(popular)
+    traffic.cambiarMotor(bataton)
+    cultura.agregarAFlota(traffic)
+  }
+
+  test "peso total de la flota de deportes" {
+    assert.equals(3900+1350+1200,deportes.pesoTotalFlota())
+  }
+  
+  test "cultura no esta bien equipada porque tiene a la traffic" {
+    assert.notThat(cultura.estaBienEquipada())
+  }
+
+
+
+
+
+
+}
