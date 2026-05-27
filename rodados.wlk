@@ -57,7 +57,20 @@ class AutoEspecial{
 class Dependencia{
     const flota= []
     const empleados
+    const pedidos= []
 
+    method agregarPedidos(unPedido) {
+      pedidos.add(unPedido)
+    }
+    method totalPasajerosenPedidos() {
+      return pedidos.sum({p=>p.cantidadDePasajeros()})
+    }
+    method pedidosQueNoPuedenSerSatisfechos() {
+      return pedidos.filter({p=>self.pedidosQuePuedenSerSatisfechosPor(p)})
+    }
+    method pedidosQuePuedenSerSatisfechosPor(unPedido) {
+      return pedidos.any({a=>unPedido.puedeSatisfacerlo(a)})
+    }
     method agregarAFlota(rodado) {
       flota.add(rodado)
     }
@@ -88,5 +101,28 @@ class Dependencia{
     method esGrande() {
       empleados >=40 && flota.size() > 5
     }
+}
 
+class Pedido{
+    const distancia
+    var property tiempoMaximo
+    var property cantidadDePasajeros
+    const property coloresIncompatibles= #{}
+    method velocidadRequerida() {
+      return distancia.div(tiempoMaximo)
+    }
+    method puedeSatisfacerlo(unAuto) {
+      return unAuto.velocidad()>= self.velocidadRequerida()+ 10 
+      && unAuto.capacidad() >= cantidadDePasajeros 
+      && not coloresIncompatibles.contains(unAuto.color())
+    }
+    method agregarColorIncompatible(unColor) {
+      coloresIncompatibles.add(unColor)
+    }
+    method acelerar() {
+      tiempoMaximo =(tiempoMaximo-1).max(0)
+    }
+    method relajar() {
+      tiempoMaximo= tiempoMaximo + 1
+    }
 }

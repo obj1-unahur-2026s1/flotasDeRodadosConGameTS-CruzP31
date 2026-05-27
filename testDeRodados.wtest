@@ -4,7 +4,8 @@ describe "test de rodados" {
   const deportes = new Dependencia(empleados=45)
   const cultura = new Dependencia(empleados=31)
   const cachito= new Corsita(color="rojo")
-
+  const pedido960km = new Pedido(distancia=960,tiempoMaximo=8,cantidadDePasajeros=4,
+  coloresIncompatibles= #{"azul","negro"}) 
   method initialize(){
 
     deportes.agregarAFlota(cachito)
@@ -30,10 +31,14 @@ describe "test de rodados" {
   test "cultura no esta bien equipada porque tiene a la traffic" {
     assert.notThat(cultura.estaBienEquipada())
   }
+  test "cachito puede cumplir el pedido 960km" {
+    assert.that(pedido960km.puedeSatisfacerlo(cachito))
+  }
 
-
-
-
+  test "si al pedido le agregamos el color rojo como incompatible" {
+    pedido960km.agregarColorIncompatible("rojo")
+    assert.that(pedido960km.puedeSatisfacerlo(cachito))
+  }
 
 
 }
